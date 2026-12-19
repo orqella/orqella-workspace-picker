@@ -1,7 +1,7 @@
 schema = 1
 id = "workspace-picker"
 name = "Workspace picker"
-version = "0.2.5"
+version = "0.2.6"
 api_version = "1"
 description = "See and switch open workspaces on the selected machine."
 overview = "ui/overview.html"
@@ -23,30 +23,30 @@ platforms = ["linux", "macos", "windows"]
 
 [[backend.artifacts]]
 platform = "linux-x86_64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-linux-x86_64"
-sha256 = "833a609aa744fcb9fe9bffbf23ec1f410212614c93edad879f33d45673e8f061"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-linux-x86_64"
+sha256 = "bcda2994c8cc5caa5ed8ed48fb353fdf830b29fc20b6349450fb9cee84415bae"
 
 [[backend.artifacts]]
 platform = "linux-aarch64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-linux-aarch64"
-sha256 = "2985b559a9f741a1c0a8ae3b80047ced5a967a1f11dc390f9d7dfd262dedf564"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-linux-aarch64"
+sha256 = "295e9a692292d4b9b06a54942e2aa92e02823bfa0d01f2942953d85704bb7036"
 
 [[backend.artifacts]]
 platform = "macos-x86_64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-macos-x86_64"
-sha256 = "a4bdc621d77edf366bb8c94c34fffc64a6a8540f653ea29b4daad24527c5a364"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-macos-x86_64"
+sha256 = "9399fdd02004d3db9a53662a36df2be2b3c5b8798332fe540c5c6d506f7c6162"
 
 [[backend.artifacts]]
 platform = "macos-aarch64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-macos-aarch64"
-sha256 = "9bc94971c4f336e2d2b62fa3226410b19f9583db0ae39250d248623ded9bea54"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-macos-aarch64"
+sha256 = "70490c474148cc4ad29f83f07b6d1204242d5a0bd00919a7c7d5731f713517ca"
 
 [[backend.artifacts]]
 platform = "windows-x86_64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-windows-x86_64.exe"
-sha256 = "7ecb966d0fdbbcebd7278ff415b55d1231da70a9d0c75cc91197f8c8318b4368"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-windows-x86_64.exe"
+sha256 = "65b42a99e486fc9669ff62e92af7c7b967d75d413ceafbe0f9efe91a50db8c84"
 
 [[backend.artifacts]]
 platform = "windows-aarch64"
-url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.5/workspace-picker-windows-aarch64.exe"
-sha256 = "bc7ce6968a7eb39bf63f829930553bbbb70c35191430eb8f80bd9922d1565efd"
+url = "https://github.com/orqella/orqella-workspace-picker/releases/download/v0.2.6/workspace-picker-windows-aarch64.exe"
+sha256 = "a6f7fa9198906eeb3d7cce72068831296e5c0da99b5517f172e25f2148085a1e"

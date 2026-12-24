@@ -16,6 +16,7 @@
   let loading = false;
   let busy = false;
   let requestSequence = 0;
+  const enabled = () => !context?.paused && context?.module?.granted_permissions?.includes("backend") !== false;
 
   const request = (method, path, body) => window.orqella.call("backend.request", {
     method,
@@ -72,7 +73,7 @@
     const count = Number.isFinite(Number(workspace.windows)) ? Number(workspace.windows) : 0;
     const apps = Array.isArray(workspace.apps) ? workspace.apps : [];
     const description = [
-      `Workspace ${label}`,
+      `Switch visible desktop on ${context.node?.name || "this machine"} to workspace ${label}`,
       workspace.monitor || "",
       count === 1 ? "1 window" : `${count} windows`,
       apps.map((app) => app?.name).filter(Boolean).join(", "),
@@ -142,7 +143,7 @@
   }
 
   async function load(force = false) {
-    if (loading || (busy && !force)) return;
+    if (!enabled() || loading || (busy && !force)) return;
     loading = true;
     setRefreshBusy(true);
     $("workspaceList").setAttribute("aria-busy", "true");
@@ -154,13 +155,16 @@
     } catch (error) {
       if (sequence === requestSequence) renderError(error);
     } finally {
-      loading = false;
-      setRefreshBusy(false);
+      if (sequence === requestSequence) {
+        loading = false;
+        setRefreshBusy(false);
+      }
     }
   }
 
   async function activate(workspaceId) {
-    if (!workspaceId || busy) return;
+    if (!workspaceId || busy || loading || !enabled()) return;
+    const sequence = ++requestSequence;
     const workspace = [...$("workspaceList").querySelectorAll("[data-workspace]")]
       .find((button) => button.dataset.workspace === workspaceId);
     const label = workspace?.querySelector(".workspace-line b")?.textContent || "workspace";
@@ -169,13 +173,14 @@
     setStatus(`switching to ${label}…`);
     try {
       const result = await request("POST", "/api/workspaces/activate", { id: workspaceId });
+      if (sequence !== requestSequence) return;
       if (!result?.ok) throw new Error(result?.error || "Could not switch workspace.");
       await load(true);
     } catch (error) {
-      setStatus(error.message || "Could not switch workspace", true);
+      if (sequence === requestSequence) setStatus(`${error.message || "Switch unconfirmed"} · Refresh to check`, true);
     } finally {
       busy = false;
-      setRowsDisabled(false);
+      setRowsDisabled(!enabled());
     }
   }
 
@@ -184,7 +189,19 @@
     const name = context.node?.name || "This machine";
     $("machineLabel").textContent = name;
     $("refresh").onclick = () => load();
-    load();
+    const update = next => {
+      context = next;
+      if (enabled()) return load(true);
+      requestSequence++;
+      loading = false;
+      setRefreshBusy(false);
+      setRowsDisabled(true);
+      $("workspaceList").setAttribute("aria-busy", "false");
+      if (context.paused) setStatus("Paused · check desktop on return", true);
+      else renderError("Review background program access in Settings → Apps.");
+    };
+    window.orqella.onContext?.(update);
+    update(context);
     scheduleRefresh();
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) load();

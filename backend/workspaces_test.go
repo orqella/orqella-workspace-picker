@@ -5,9 +5,31 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"unicode/utf8"
 )
+
+func TestUnavailableSession(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("Linux controller messages")
+	}
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("DISPLAY", "")
+	t.Setenv("WAYLAND_DISPLAY", "")
+	if got := missingController(); got.Available || got.Error != "No graphical desktop session visible." {
+		t.Fatal(got)
+	}
+	t.Setenv("DISPLAY", ":2")
+	if got := missingController(); got.Error != "X11 integration missing." {
+		t.Fatal(got)
+	}
+	t.Setenv("WAYLAND_DISPLAY", "wayland-0")
+	t.Setenv("XDG_CURRENT_DESKTOP", "GNOME")
+	if got := missingController(); got.Error != "GNOME Wayland is unsupported." {
+		t.Fatal(got)
+	}
+}
 
 func hyprClientFor(workspace int, class, title string) hyprClient {
 	var client hyprClient

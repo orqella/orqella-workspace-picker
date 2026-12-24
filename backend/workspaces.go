@@ -1271,13 +1271,29 @@ func detectBackend() workspaceBackend {
 
 type manager struct{}
 
+// Only used after controller discovery (including session sockets) failed.
+func missingController() Snapshot {
+	if runtime.GOOS == "linux" {
+		if os.Getenv("WAYLAND_DISPLAY") == "" && os.Getenv("DISPLAY") == "" {
+			return unsupported("No graphical desktop session visible.", "Sign in on this computer and run Orqella in that desktop session.")
+		}
+		if os.Getenv("WAYLAND_DISPLAY") == "" && lookPath("wmctrl") == "" {
+			return unsupported("X11 integration missing.", "Install wmctrl on this computer for a compatible X11 desktop.")
+		}
+		if strings.Contains(strings.ToLower(desktopName()), "gnome") && os.Getenv("WAYLAND_DISPLAY") != "" {
+			return unsupported("GNOME Wayland is unsupported.", unsupportedHint())
+		}
+	}
+	return unsupported("No supported workspace controller was found.", unsupportedHint())
+}
+
 func (manager) snapshot() Snapshot {
 	if runtime.GOOS == "windows" && sessionID() == 0 {
 		return unsupported("Windows virtual desktops are only available in the logged-in desktop session.", unsupportedHint())
 	}
 	backend := detectBackend()
 	if backend == nil {
-		return unsupported("No supported workspace controller was found.", unsupportedHint())
+		return missingController()
 	}
 	snapshot, err := backend.snapshot()
 	if err != nil {

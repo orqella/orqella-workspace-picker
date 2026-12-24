@@ -34,8 +34,8 @@ on first install, then enable the card from **Edit** on a dashboard if it is not
 already visible. The module is installed with `overview_default = true`.
 
 Native sidecars are published as release assets on this repository and
-selected by platform from `module.toml`. Version `0.2.6` hosts the six binaries
-on the `v0.2.6` release; the manifest URLs and SHA-256 digests point at those
+selected by platform from `module.toml`. Version `0.2.7` hosts the six binaries
+on the `v0.2.7` release; the manifest URLs and SHA-256 digests point at those
 assets. Installed modules execute the published sidecars, not this checkout.
 
 ## Requirements
